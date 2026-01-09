@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Ebrima", sans-serif;
+      background-image: url("https://img.freepik.com/free-vector/paper-style-dynamic-lines-background_23-2149008629.jpg?semt=ais_hybrid&w=740&q=80");
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    .header {
+      width: 100%;
+      height: 80px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 80px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .header p {
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 60px;
+    }
+
+    nav ul li a {
+      color: gold;
+      font-size: 18px;
+      cursor: pointer;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    nav ul li a:hover {
+      color: white;
+      text-decoration: underline;
+      transform: scale(1.1);
+    }
+
+    section, .a1 {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 100px;
+      animation: slideIn 2s ease;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+      animation: slideIn 2s ease;
+    }
+
+    .name {
+      color: #00aaff;
+      font-size: 50px;
+      letter-spacing: 2px;
+      animation: slideIn 2s ease;
+    }
+
+    .work {
+      color: #fff;
+      font-size: 30px;
+      background: linear-gradient(90deg, #ff4d4d, #ff1a75);
+      display: inline-block;
+      padding: 10px 25px;
+      border-radius: 30px;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(255, 0, 0, 0.5);
+      animation: slideIn 2s ease;
+      transition: 0.3s;
+    }
+    .work:hover {
+      transform: scale(1.1);
+    }
+
+    .box {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      padding: 40px;
+      transition: transform 0.4s ease;
+    }
+
+    .box:hover {
+      transform: scale(1.01);
+    }
+
+    .box h1 {
+      color: #0ed499;
+      font-size: 36px;
+      margin-bottom: 20px;
+    }
+
+    .box p {
+      color: #f5f5f5;
+      line-height: 1.6;
+      font-size: 18px;
+    }
+
+    .skills-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .skill1 {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 15px 25px;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .skill1:hover {
+      background: rgb(255, 71, 71);
+      color: black;
+      transform: scale(1.1);
+    }
+    .skill2 {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 15px 25px;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .skill2:hover {
+      background: rgb(200, 253, 55);
+      color: black;
+      transform: scale(1.1);
+    }
+    .skill3 {
+      background: rgba(255,255,255,0.2);
+      border-radius: 15px;
+      padding: 15px 25px;
+      font-size: 18px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+    }
+
+    .skill3:hover {
+      background: rgb(53, 174, 255);
+      color: black;
+      transform: scale(1.1);
+    }
+
+    .project-boxes {
+      display: flex;
+      gap: 30px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .project {
+      background-color: white;
+      height: 300px;
+      width: 220px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      transition: transform 0.3s;
+    }
+
+    .project:hover {
+      transform: scale(1.05);
+    }
+
+    
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    input, textarea {
+      width: 80%;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #ddd;
+    }
+
+    input:focus,
+    textarea:focus {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 10px rgb(172, 143, 250);
+    }
+
+    textarea {
+      resize: none;
+      height: 120px;
+    }
+
+    button {
+      background: rgb(183, 152, 255);
+      color: black;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 20px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: white;
+      color: black;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @media (max-width: 768px) {
+      .header {
+        flex-direction: column;
+        height: auto;
+        padding: 15px 20px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+      }
+
+      section, .a1 {
+        padding: 20px;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .box p {
+        font-size: 16px;
+      }
+
+      input, textarea {
+        width: 95%;
+      }
+    }
+    @keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <p>My Portfolio</p>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div id="home" class="a1">
+    <h1>Hi, I'm</h1>
+    <h1 class="name">Nitin Sharma</h1>
+    <h1 class="work">I'm a Web Developer</h1>
+  </div>
+
+  <section id="about">
+    <div class="box">
+      <h1>About Me</h1>
+      <p>
+        I am Nitin Sharma, a passionate front-end web developer who loves bringing ideas to life through clean and creative web design.
+        I specialize in building responsive and visually appealing websites using <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>.
+        I enjoy writing simple, clean, and organized code that helps make websites fast and easy to use.
+        I'm always excited to keep learning and growing as a developer.
+      </p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="box">
+      <h1>Skills</h1>
+      <div class="skills-list">
+        <div class="skill1">HTML</div>
+        <div class="skill2">CSS</div>
+        <div class="skill3">JavaScript</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="box">
+      <h1>Projects</h1>
+      <div class="project-boxes">
+        <div class="project"><img src="c:\Users\JASPREET\Pictures\Screenshots\Screenshot (271).png" height="300px" width="220px"></div>
+        <div class="project"><img src="c:\Users\JASPREET\Pictures\Screenshots\Screenshot (273).png" height="300px" width="220px"></div>
+        <div class="project">Project 3</div>
+      </div>
+    </div>
+  </section>
+  <section id="contact">
+    <div class="box">
+      <h1>Contact</h1>
+      <div class="contact-info">
+        <p>Email: <a href="mailto:nitinsharma@example.com"></a></p>
+        <p>Phone: +91</p>
+      </div>
+
+      <form action="#" method="post">
+        <input type="text" name="firstname" placeholder="Your First Name" required>
+        <input type="text" name="lastname" placeholder="Your Last Name" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+  
+</body>
+</html>
